@@ -28,8 +28,6 @@ GLOBAL_BATCH_SIZE=$((8 * 2 * 16))
 STREAM_CACHE_ROWS="${MARLIN_STREAM_CACHE_ROWS:-$((MAX_STEPS * GLOBAL_BATCH_SIZE))}"
 STREAM_CACHE_ROOT="$SHARED_ROOT/cache/shuffled-safe-stream-v1-$STREAM_CACHE_ROWS"
 
-export NO_PROXY="${NO_PROXY:+$NO_PROXY,}.clearai.innopolis.university,.university.innopolis.ru"
-export no_proxy="${no_proxy:+$no_proxy,}.clearai.innopolis.university,.university.innopolis.ru"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
 python scripts/materialize_marlin_runtime_inputs.py
