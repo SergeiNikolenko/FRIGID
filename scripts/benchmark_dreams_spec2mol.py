@@ -44,6 +44,7 @@ src_path = os.path.join(project_root, 'src')
 if src_path not in sys.path:
     sys.path.insert(0, src_path)
 
+from frigid.spectrum_workers import run_spectrum_workers
 from dlm.sampler import Sampler
 from dlm.utils.benchmark_utils import (
     normalize_formula,
@@ -406,7 +407,6 @@ def _worker_process_spectra(
     split_data: List,
     config: dict,
     use_shared_cross_attention: bool,
-    result_queue,
     token_model=None,
     token_features=None,
     is_ngboost: bool = False,
@@ -416,13 +416,9 @@ def _worker_process_spectra(
     Worker function for multi-GPU processing.
     Each worker processes a subset of spectra on a specific GPU.
     """
-    import torch.multiprocessing as mp
-    
-    # Set device for this worker
     device = torch.device(f'cuda:{gpu_id}')
     torch.cuda.set_device(device)
     
-    # Load models on this GPU
     print(config.get('encoder_backend', {'name': 'mist'}))
     fingerprint_backend = build_fingerprint_backend(config, device)
     sampler = load_dlm_sampler(config['dlm'], use_shared_cross_attention)
@@ -527,7 +523,7 @@ def _worker_process_spectra(
         
         results.append(result)
     
-    result_queue.put((gpu_id, results))
+    return results
 
 
 def run_benchmark_multi_gpu(
@@ -542,14 +538,7 @@ def run_benchmark_multi_gpu(
     is_ngboost: bool = False,
     sigma_lambda: float = 3.0,
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
-    """
-    Run the benchmark across multiple GPUs using multiprocessing.
-    
-    Note: mist_encoder parameter is not used - each worker process loads its own
-    models on its assigned GPU to avoid memory duplication on GPU 0.
-    """
-    import torch.multiprocessing as mp
-    
+    """Load models on each assigned GPU and return results in dataset order."""
     gen_cfg = config['generation']
     fp_cfg = config['fingerprint']
     filter_cfg = config['formula_filter']
@@ -583,49 +572,19 @@ def run_benchmark_multi_gpu(
     
     start_time = time.time()
     
-    # Use spawn method for CUDA compatibility
-    mp.set_start_method('spawn', force=True)
-    result_queue = mp.Queue()
-    
-    processes = []
-    for gpu_id in range(n_gpus):
-        p = mp.Process(
-            target=_worker_process_spectra,
-            args=(
-                gpu_id,
-                indices_per_gpu[gpu_id],
-                dataset,
-                split_data,
-                config,
-                use_shared_cross_attention,
-                result_queue,
-                token_model,
-                token_features,
-                is_ngboost,
-                sigma_lambda,
-            )
-        )
-        p.start()
-        processes.append(p)
-    
-    # Collect results from all workers
-    all_results = []
-    for _ in range(n_gpus):
-        gpu_id, results = result_queue.get()
-        all_results.extend(results)
-        print(f"GPU {gpu_id} completed with {len(results)} results")
-    
-    # Wait for all processes to finish
-    for p in processes:
-        p.join()
-    
-    # Sort results by original index to maintain order
-    all_results.sort(key=lambda x: x.get('original_idx', 0))
-    
-    # Remove the temporary index field
-    for r in all_results:
-        r.pop('original_idx', None)
-    
+    all_results = run_spectrum_workers(
+        _worker_process_spectra,
+        indices_per_gpu,
+        dataset,
+        split_data,
+        config,
+        use_shared_cross_attention,
+        token_model,
+        token_features,
+        is_ngboost,
+        sigma_lambda,
+    )
+
     elapsed = time.time() - start_time
     aggregate = compute_aggregate_statistics(all_results, elapsed)
     

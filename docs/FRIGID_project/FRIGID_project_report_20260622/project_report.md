@@ -266,7 +266,6 @@ Conclusion:
 - Local artifact: `/Users/nikolenko/.codex/worktrees/2838/FRIGID/docs/FRIGID_project/FRIGID_oracle_refinement_big_clearml_20260622T160222Z`
 - Remote artifact: `/home/nikolenko/work/Projects/FRIGID/repro_runs/oracle_refinement_big_clearml_20260622T160222Z`
 - ClearML task: `1ec16fea256d4582ae8234d9d7e6c3ba`
-- ClearML URL: `https://app.clearai.innopolis.university/projects/ff2caaabaca64025aca4de5cabd2e798/experiments/1ec16fea256d4582ae8234d9d7e6c3ba/output/log`
 
 Dataset:
 
