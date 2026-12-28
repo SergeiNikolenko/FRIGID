@@ -40,13 +40,9 @@ the FRIGID/MassSpecGym fingerprint task. This experiment addresses that gap.
 - tmux session: `frigid_dreams_full_finetune`
 - Source FRIGID commit:
   `d2c48dd865476ddc59a8b2e1acefeac301bb0086`
-- ClearML web server:
-  `https://app.clearai.innopolis.university/`
 - ClearML project: `FRIGID/DreaMS Replacement`
 - ClearML task name: `FRIGID DreaMS full fine-tune MSG 20260629`
 - ClearML task id: `588fc21748004c08a0d878662ac05301`
-- ClearML results page:
-  `https://app.clearai.innopolis.university/projects/3b1b7bc52b61435aab86b06ecafaa508/experiments/588fc21748004c08a0d878662ac05301/output/log`
 
 ## Data
 
@@ -111,7 +107,7 @@ TypeError: ReduceLROnPlateau.__init__() got an unexpected keyword argument 'verb
 
 After patching the run-local script, the full run was first restarted in an
 offline ClearML mode. That offline run was then superseded because it would not
-appear in the Innopolis ClearML UI. The canonical run is now the online ClearML
+appear in the ClearML UI. The canonical run is now the online ClearML
 run in `dreams_full_finetune_clearml_20260629T175115Z`.
 
 The online ClearML run created task id `588fc21748004c08a0d878662ac05301` and
