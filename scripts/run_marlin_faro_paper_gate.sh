@@ -14,8 +14,6 @@ TASK_SUFFIX="${CLEARML_TASK_ID:-manual}"
 RUN_ROOT="$SHARED_ROOT/runs/faro-paper-gate-$TASK_SUFFIX"
 CACHE_ROOT="$SHARED_ROOT/cache/filtered-safe-prefix-v1"
 
-export NO_PROXY="${NO_PROXY:+$NO_PROXY,}.clearai.innopolis.university,.university.innopolis.ru"
-export no_proxy="${no_proxy:+$no_proxy,}.clearai.innopolis.university,.university.innopolis.ru"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
 python scripts/materialize_marlin_runtime_inputs.py
