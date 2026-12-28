@@ -44,9 +44,6 @@ Usage::
     scripts/watch_marlin_runs.py --watch 60      # refresh every 60 s
     scripts/watch_marlin_runs.py --json          # machine readable
     scripts/watch_marlin_runs.py --task-id ID    # one run, any age
-
-`*.innopolis.university` is unreachable while `LD_PRELOAD` is set, so this
-script re-executes itself without it rather than reporting the server as down.
 """
 
 from __future__ import annotations
@@ -54,7 +51,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
 import re
 import sys
 import time
@@ -1591,18 +1587,6 @@ def report_once(args: argparse.Namespace, source: ClearMLSource) -> tuple[str, i
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    if os.environ.get("LD_PRELOAD"):
-        # *.innopolis.university looks unreachable under this preload; a
-        # dashboard that reports "server down" because of it is worse than
-        # useless, so drop it and run again.
-        env = dict(os.environ)
-        env.pop("LD_PRELOAD", None)
-        os.execve(
-            sys.executable,
-            [sys.executable, str(Path(__file__).resolve()), *(argv or sys.argv[1:])],
-            env,
-        )
-
     args = parse_args(argv)
     source = ClearMLSource(args.project)
     if args.watch <= 0:

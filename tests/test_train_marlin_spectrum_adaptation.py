@@ -19,11 +19,11 @@ def test_clearml_output_uri_is_configurable_for_remote_workers(monkeypatch):
     """A queued worker has its own filesystem, so checkpoints are unreachable
     unless they are uploaded to the files server."""
     monkeypatch.setenv(
-        "MARLIN_CLEARML_OUTPUT_URI", "https://files.clearai.innopolis.university"
+        "MARLIN_CLEARML_OUTPUT_URI", "https://files.example.org"
     )
 
     assert (
-        resolve_clearml_output_uri() == "https://files.clearai.innopolis.university"
+        resolve_clearml_output_uri() == "https://files.example.org"
     )
 
 

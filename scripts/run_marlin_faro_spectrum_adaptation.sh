@@ -8,8 +8,6 @@ TASK_ID="${CLEARML_TASK_ID:?CLEARML_TASK_ID is required}"
 RUN_ROOT="$SHARED_ROOT/runs/spectrum-fingerprint-adaptation-$TASK_ID"
 CHECKPOINT_CACHE_ROOT="$SHARED_ROOT/cache/checkpoints"
 
-export NO_PROXY="${NO_PROXY:+$NO_PROXY,}.clearai.innopolis.university,.university.innopolis.ru"
-export no_proxy="${no_proxy:+$no_proxy,}.clearai.innopolis.university,.university.innopolis.ru"
 export PYTHONFAULTHANDLER=1
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
