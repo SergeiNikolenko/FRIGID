@@ -2,8 +2,6 @@
 
 set -euo pipefail
 
-export NO_PROXY="${NO_PROXY:+$NO_PROXY,}.clearai.innopolis.university,.university.innopolis.ru"
-export no_proxy="${no_proxy:+$no_proxy,}.clearai.innopolis.university,.university.innopolis.ru"
 
 PUBLISH_ARGS=(
   --checkpoint "${MARLIN_PUBLISH_CHECKPOINT:?MARLIN_PUBLISH_CHECKPOINT is required}" \
