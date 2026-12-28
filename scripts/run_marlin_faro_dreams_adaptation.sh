@@ -16,8 +16,6 @@ if (( CONDITIONING_STEPS < 0 || CONDITIONING_STEPS >= MAX_STEPS )); then
 fi
 CROSS_ATTENTION_STEPS=$((MAX_STEPS - CONDITIONING_STEPS))
 
-export NO_PROXY="${NO_PROXY:+$NO_PROXY,}.clearai.innopolis.university,.university.innopolis.ru"
-export no_proxy="${no_proxy:+$no_proxy,}.clearai.innopolis.university,.university.innopolis.ru"
 export PYTHONFAULTHANDLER=1
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
